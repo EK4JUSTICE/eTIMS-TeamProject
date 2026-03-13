@@ -1,0 +1,69 @@
+{% extends "core/base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>One-Click POS Sale</h2>
+    <p class="muted">Record the sale once. The tax invoice is generated and queued automatically.</p>
+    {% if org.plan == 'FREE' %}
+      <p class="muted">Free tier: {{ org.monthly_invoice_limit }} invoices/month.</p>
+    {% endif %}
+    <div class="quick-add">
+      <label for="quick-item">Quick Add (scan barcode or type name)</label>
+      <input id="quick-item" list="item-list" placeholder="Scan barcode or search item" />
+      <datalist id="item-list">
+        {% for item in items %}
+          <option value="{{ item.barcode }}">{{ item.name }}</option>
+          <option value="{{ item.name }}">{{ item.barcode }}</option>
+        {% endfor %}
+      </datalist>
+    </div>
+    <form method="post" class="stack">
+      {% csrf_token %}
+      <div class="form-grid">
+        {{ form.as_p }}
+      </div>
+      <div class="form-grid">
+        <label>
+          <input type="checkbox" name="use_mpesa" />
+          Use M-Pesa STK Push
+        </label>
+        <input type="text" name="mpesa_phone" placeholder="2547XXXXXXXX" />
+      </div>
+      <div>
+        <h3>Line Items</h3>
+        {{ formset.management_form }}
+        <div class="form-grid">
+          {% for form in formset %}
+            <div class="line-card">
+              {{ form.as_p }}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+      <button class="primary-btn" type="submit">Issue Invoice</button>
+    </form>
+  </div>
+  <script>
+    const quickInput = document.getElementById('quick-item');
+    const selects = Array.from(document.querySelectorAll('select[name$="-item"]'));
+    function setFirstEmpty(value) {
+      for (const select of selects) {
+        if (!select.value) {
+          const option = Array.from(select.options).find(
+            (opt) => opt.textContent.trim() === value || opt.value === value
+          );
+          if (option) {
+            select.value = option.value;
+          }
+          break;
+        }
+      }
+    }
+    quickInput.addEventListener('change', (event) => {
+      const value = event.target.value.trim();
+      if (value) {
+        setFirstEmpty(value);
+        event.target.value = '';
+      }
+    });
+  </script>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "core/base.html" %}
+{% block content %}
+  <section class="grid">
+    <div class="card">
+      <h2>Verify Supplier Invoice</h2>
+      <form method="post" enctype="multipart/form-data" class="stack">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="primary-btn" type="submit">Verify</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Recent Checks</h2>
+      <ul class="list">
+        {% for check in checks %}
+          <li>
+            <span>{{ check.invoice_number }} · KES {{ check.amount }}</span>
+            <span>{% if check.is_verified %}Verified{% else %}Not Verified{% endif %}</span>
+          </li>
+        {% empty %}
+          <li>No checks yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+{% endblock %}

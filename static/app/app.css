@@ -1,0 +1,70 @@
+:root {
+  --ink: #111827;
+  --accent: #f97316;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --shadow: rgba(15, 23, 42, 0.12);
+}
+
+body {
+  margin: 0;
+  font-family: "Georgia", "Times New Roman", serif;
+  background: radial-gradient(circle at top, #fff7ed 0%, #f8fafc 60%);
+  color: var(--ink);
+}
+
+.react-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  background: #ffffff;
+  box-shadow: 0 10px 26px var(--shadow);
+}
+
+.react-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  padding: 6px;
+  background: linear-gradient(90deg, #c1121f 0%, #0b0b0d 50%, #c1121f 100%);
+}
+
+.shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+.hero {
+  background: var(--card);
+  padding: 24px;
+  border-radius: 18px;
+  box-shadow: 0 16px 40px var(--shadow);
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  margin-top: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: var(--card);
+  padding: 18px;
+  border-radius: 16px;
+  box-shadow: 0 12px 28px var(--shadow);
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 8px;
+}

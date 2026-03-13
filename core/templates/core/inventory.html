@@ -1,0 +1,39 @@
+{% extends "core/base.html" %}
+{% block content %}
+  <section class="grid">
+    <div class="card">
+      <h2>Items</h2>
+      <a class="primary-btn" href="{% url 'item_create' %}">Add Item</a>
+      <ul class="list">
+        {% for item in items %}
+          <li>
+            <span>{{ item.name }} ({{ item.class_code }})</span>
+            <span>{% if item.is_onboarded %}Onboarded{% else %}Not onboarded{% endif %}</span>
+          </li>
+        {% empty %}
+          <li>No items found.</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Stock Ledger</h2>
+      <a class="ghost-btn" href="{% url 'stock_adjust' %}">Adjust Stock</a>
+      <a class="ghost-btn" href="{% url 'stock_in_upload' %}">Stock-In OCR</a>
+      <ul class="list">
+        {% for ledger in ledgers %}
+          <li>
+            <span>{{ ledger.item.name }} @ {{ ledger.branch.code }}</span>
+            <span>{{ ledger.quantity_on_hand }}</span>
+            {% if ledger.quantity_on_hand < 10 and org.preferred_supplier_url %}
+              <a class="ghost-btn" href="{{ org.preferred_supplier_url }}">
+                Order more from {{ org.preferred_supplier_name|default:"Wholesaler" }} {{ org.preferred_supplier_discount }}
+              </a>
+            {% endif %}
+          </li>
+        {% empty %}
+          <li>No ledger entries yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "core/base.html" %}
+{% block content %}
+  <section class="grid">
+    <div class="card">
+      <h2>Pending Transmissions</h2>
+      <p class="metric">{{ pending }}</p>
+      <a class="primary-btn" href="{% url 'sync_transmissions' %}">Sync Now</a>
+    </div>
+    <div class="card">
+      <h2>Heartbeat</h2>
+      <ul class="list">
+        <li><span>Sent</span><span>{{ sent }}</span></li>
+        <li><span>Pending</span><span>{{ pending }}</span></li>
+        <li><span>Failed</span><span>{{ failed }}</span></li>
+        <li><span>Plan</span><span>{{ org.plan }}</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Recent Invoices</h2>
+      <ul class="list">
+        {% for invoice in invoices %}
+          <li>
+            <span><a href="{% url 'invoice_detail' invoice.id %}">{{ invoice.number }}</a></span>
+            <span>KES {{ invoice.total }}</span>
+          </li>
+        {% empty %}
+          <li>No invoices yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Inventory Alerts</h2>
+      <ul class="list">
+        {% for alert in alerts %}
+          <li>{{ alert.item.name }} · {{ alert.message }}</li>
+        {% empty %}
+          <li>No active alerts.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+{% endblock %}

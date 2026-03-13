@@ -1,0 +1,16 @@
+{% extends "core/base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>Inventory Alerts</h2>
+    <ul class="list">
+      {% for alert in alerts %}
+        <li>
+          <span>{{ alert.item.name }} · {{ alert.message }}</span>
+          <a class="ghost-btn" href="{% url 'resolve_alert' alert.id %}">Resolve</a>
+        </li>
+      {% empty %}
+        <li>No active alerts.</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endblock %}

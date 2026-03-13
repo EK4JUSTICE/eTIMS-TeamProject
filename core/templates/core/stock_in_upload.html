@@ -1,0 +1,28 @@
+{% extends "core/base.html" %}
+{% block content %}
+  <section class="grid">
+    <div class="card">
+      <h2>Stock-In (OCR)</h2>
+      <p class="muted">Upload a supplier invoice photo to auto-extract items.</p>
+      <p class="muted">Requires Tesseract OCR and Pillow for text extraction. If not installed, you can still upload and edit lines manually.</p>
+      <form method="post" enctype="multipart/form-data" class="stack">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="primary-btn" type="submit">Upload & Extract</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Recent Batches</h2>
+      <ul class="list">
+        {% for batch in batches %}
+          <li>
+            <span>{{ batch.supplier_name|default:"Supplier" }} · {{ batch.created_at|date:"Y-m-d H:i" }}</span>
+            <a class="ghost-btn" href="{% url 'stock_in_review' batch.id %}">Review</a>
+          </li>
+        {% empty %}
+          <li>No batches yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+{% endblock %}

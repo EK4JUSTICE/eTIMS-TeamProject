@@ -1,0 +1,30 @@
+{% extends "core/base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>Review Stock-In</h2>
+    <p class="muted">Confirm extracted items before updating inventory.</p>
+    {% if batch.raw_ocr_text %}
+      <details>
+        <summary>Show OCR Text</summary>
+        <pre>{{ batch.raw_ocr_text }}</pre>
+      </details>
+    {% endif %}
+    <form method="post" class="stack">
+      {% csrf_token %}
+      {{ formset.management_form }}
+      <div class="form-grid">
+        {% for form in formset %}
+          <div class="line-card">
+            {{ form.as_p }}
+          </div>
+        {% endfor %}
+      </div>
+      <button class="primary-btn" type="submit">Save Lines</button>
+    </form>
+    {% if batch.status == 'CONFIRMED' %}
+      <p class="muted">Batch already confirmed.</p>
+    {% else %}
+      <a class="ghost-btn" href="{% url 'stock_in_confirm' batch.id %}">Confirm & Apply Stock</a>
+    {% endif %}
+  </div>
+{% endblock %}

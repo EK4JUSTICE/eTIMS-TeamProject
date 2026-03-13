@@ -1,0 +1,31 @@
+{% extends "core/base.html" %}
+{% block content %}
+  <section class="grid">
+    <div class="card">
+      <h2>Add Branch</h2>
+      <form method="post" class="stack">
+        {% csrf_token %}
+        <label>Name</label>
+        <input type="text" name="name" required />
+        <label>Code</label>
+        <input type="text" name="code" required />
+        <label>Location</label>
+        <input type="text" name="location" />
+        <button class="primary-btn" type="submit">Create Branch</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Branch List</h2>
+      <ul class="list">
+        {% for branch in branches %}
+          <li>
+            <span>{{ branch.name }} ({{ branch.code }})</span>
+            <span>{{ branch.location }}</span>
+          </li>
+        {% empty %}
+          <li>No branches yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+{% endblock %}
